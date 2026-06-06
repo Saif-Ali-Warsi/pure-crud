@@ -1,0 +1,73 @@
+.table-container {
+            width: 100%;
+            max-width: 1000px;
+            overflow-x: auto;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+        }
+
+        /* Table Styling */
+        .dark-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+            text-align: left;
+        }
+
+        /* Table Headers */
+        .dark-table th {
+            background-color: #2a2a2a;
+            color: #00adb5; /* Vibrant accent color */
+            font-weight: 600;
+            padding: 14px 18px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #333333;
+        }
+
+        /* Table Body Rows */
+        .dark-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #2d2d2d;
+            color: #cdcdcd;
+            font-size: 0.95rem;
+        }
+
+        /* Zebra Striping (Alternating Rows) */
+        .dark-table tbody tr:nth-child(even) {
+            background-color: #252525;
+        }
+
+        /* Hover Effect */
+        .dark-table tbody tr:hover {
+            background-color: #2d3748; /* Highlight color on hover */
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Status Badge Styling (Extra Flair) */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge.active { background-color: #1b4332; color: #75e0a4; }
+        .badge.pending { background-color: #4c3e14; color: #fbd38d; }
+
+
+        .empty-state{
+            text-align: center;
+            font-size: 16px;
+            text-transform: uppercase;
+            padding: 15px;
+            margin: 0;
+        }
+
+        .btn-override{
+            padding: 5px;
+    margin-right: 10px;
+     height: auto; 
+    min-width: auto;
+        }

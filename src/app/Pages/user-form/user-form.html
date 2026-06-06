@@ -1,0 +1,57 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+  <input type="text" formControlName="name" placeholder="Name" />
+
+  <br /><br />
+
+  <input type="text" formControlName="role" placeholder="Role" />
+
+  <br /><br />
+
+  <input type="text" formControlName="status" placeholder="Status" />
+
+  <br /><br />
+
+  <input type="text" formControlName="joined" placeholder="Joined" />
+
+  <br /><br />
+
+  <button type="submit">{{isEditMode ? 'Update' : 'ADD'}}</button>
+</form>
+
+<br /><br /><br />
+
+<div class="table-container">
+  <table class="dark-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users; track user.id; let i = $index) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.role }}</td>
+          <td>
+            <span class="badge active">{{ user.status }}</span>
+          </td>
+          <td>{{ user.joined }}</td>
+     
+          <td><button class="btn-override" (click)="onEdit(user)">Edit</button>
+             <button class="btn-override" (click)="onDelete(i)">Delete</button></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">
+            <p class="empty-state">no users</p>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
