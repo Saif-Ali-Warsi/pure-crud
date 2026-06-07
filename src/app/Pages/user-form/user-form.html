@@ -21,6 +21,10 @@
 
 <br /><br /><br />
 
+<input type="text" placeholder="Search users" [formControl]="searchControl" />
+
+<br /><br />
+
 <div class="table-container">
   <table class="dark-table">
     <thead>
@@ -43,7 +47,7 @@
           <td>{{ user.joined }}</td>
      
           <td><button class="btn-override" (click)="onEdit(user)">Edit</button>
-             <button class="btn-override" (click)="onDelete(i)">Delete</button></td>
+             <button class="btn-override" (click)="onDelete(user.id)">Delete</button></td>
         </tr>
       } @empty {
         <tr>

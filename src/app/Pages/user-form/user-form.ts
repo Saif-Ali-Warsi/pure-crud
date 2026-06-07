@@ -1,6 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { User } from '../../models/user.model';
+import { UserService } from '../../core/user-service';
 
 @Component({
   selector: 'app-user-form',
@@ -10,64 +13,80 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
   styleUrl: './user-form.scss',
 })
 export class UserForm implements OnInit {
-  users: any[] = [];
-
+  allUsers: User[] = [];
+  users: User[] = [];
   isEditMode = false;
   selectedUserId: number | null = null;
 
+  constructor(private userService: UserService) {}
+
+  searchControl = new FormControl('', { nonNullable: true });
+
   userForm = new FormGroup({
-    id: new FormControl(''),
-    name: new FormControl(''),
-    role: new FormControl(''),
-    status: new FormControl(''),
-    joined: new FormControl(''),
+    name: new FormControl('', { nonNullable: true }),
+    role: new FormControl('', { nonNullable: true }),
+    status: new FormControl('', { nonNullable: true }),
+    joined: new FormControl('', { nonNullable: true }),
   });
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.userService.user$.subscribe((users) => {
+      this.users = users;
+      this.allUsers = users;
+    });
+
+    this.searchControl.valueChanges
+      .pipe(debounceTime(500), distinctUntilChanged())
+      .subscribe((searchTerm) => {
+        if (searchTerm) {
+          this.users = this.allUsers.filter((user) =>
+            user.name.toLowerCase().includes(searchTerm.toLowerCase()),
+          );
+        } else {
+          this.users = this.allUsers;
+        }
+      });
+  }
 
   onSubmit() {
     if (this.isEditMode) {
+      const updatedUser: User = {
+        id: this.selectedUserId!,
+        name: this.userForm.controls.name.value,
+        role: this.userForm.controls.role.value,
+        status: this.userForm.controls.status.value,
+        joined: this.userForm.controls.joined.value,
+      };
 
-      this.users = this.users.map((user) => {
-        
-      
-        if (user.id === this.selectedUserId) {
-          return this.userForm.value;
-          
-        } else {
-          return user;
-        }
+      this.userService.updateUser(updatedUser);
 
-            
-      }
-    
-    );
-
-      this.isEditMode = false;
-      this.userForm.reset();
-      this.selectedUserId = null;
-
+      this.resetFormState();
     } else {
-      this.users.push({
-        id:  Date.now(),
-        name: this.userForm.value.name,
-        role: this.userForm.value.role,
-        status: this.userForm.value.status,
-        joined: this.userForm.value.joined,
-      });
+      const user: User = {
+        id: Date.now(),
+        name: this.userForm.controls.name.value,
+        role: this.userForm.controls.role.value,
+        status: this.userForm.controls.status.value,
+        joined: this.userForm.controls.joined.value,
+      };
 
-      this.isEditMode = false;
-      this.userForm.reset();
-      this.selectedUserId = null;
+      this.userService.addUser(user);
+
+      this.resetFormState();
     }
   }
 
-  onEdit(user: any) {
+  resetFormState() {
+    this.isEditMode = false;
+    this.userForm.reset();
+    this.selectedUserId = null;
+  }
+
+  onEdit(user: User) {
     this.isEditMode = true;
     this.selectedUserId = user.id;
 
     this.userForm.patchValue({
-      id: user.id,
       name: user.name,
       role: user.role,
       status: user.status,
@@ -75,7 +94,7 @@ export class UserForm implements OnInit {
     });
   }
 
-  onDelete(index: number) {
-    this.users.splice(index, 1);
+  onDelete(id: number) {
+    this.userService.deleteuser(id);
   }
 }
